@@ -1,0 +1,20 @@
+# deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gaming-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gaming-app
+  template:
+    metadata:
+      labels:
+        app: gaming-app
+    spec:
+      containers:
+        - name: gaming-app
+          image: simple-gaming-app
+          ports:
+            - containerPort: 5000
